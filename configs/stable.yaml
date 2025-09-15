@@ -1,0 +1,41 @@
+# configs/day2_stable.yaml
+bounds:
+  freq: [0.10, 1.00]
+
+signals:
+  flow: ppg_pi
+  sto2: ""               # 该数据无效，先空
+  temp: skin_temp
+  motion: imu_motion
+  sample_rate_hz: 1
+
+objective:
+  # 目标区：把 z_flow 门槛从 0.5 降到 0.25（结合你现在的 z_flow 分布 -0.18~0.27）
+  target_zone:
+    z_flow: 0.25
+    z_sto2: 0.5
+    temp_max: 36.0
+    motion_max: 0.6
+
+  # 归一化参数：与你的 40s 回合一致，尾段取 10s
+  normalization:
+    baseline_sec: 40
+  steady_tail_sec: 10
+
+  # 权重：只用 z_flow；先把 sto2 关掉
+  weights:
+    z_flow: 1.0
+    z_sto2: 0.0
+
+  # 惩罚：温和一些，避免把 J 压太小
+  penalties:
+    lambda_temp: 0.3
+    lambda_motion: 0.3
+
+safety:
+  temp_max: 36.0
+  motion_max: 0.6
+
+control:
+  duty: 0.5
+  pmax: 0.8

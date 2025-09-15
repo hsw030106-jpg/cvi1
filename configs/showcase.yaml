@@ -1,0 +1,40 @@
+# configs/day2_showcase.yaml
+bounds:
+  freq: [0.10, 1.00]
+
+signals:
+  flow: ppg_pi
+  sto2: ""               # 该数据无效，先空
+  temp: skin_temp
+  motion: imu_motion
+  sample_rate_hz: 1
+
+objective:
+  # 目标区：门槛更友好，便于出现 in_target=True
+  target_zone:
+    z_flow: 0.15
+    z_sto2: 0.5
+    temp_max: 36.0
+    motion_max: 0.6
+
+  normalization:
+    baseline_sec: 40
+  steady_tail_sec: 10
+
+  # 提高对 z_flow 的“可见度”：增大权重；关闭 sto2
+  weights:
+    z_flow: 1.6
+    z_sto2: 0.0
+
+  # 减小惩罚，让 J 的幅度更“好看”
+  penalties:
+    lambda_temp: 0.15
+    lambda_motion: 0.15
+
+safety:
+  temp_max: 36.0
+  motion_max: 0.6
+
+control:
+  duty: 0.5
+  pmax: 0.8

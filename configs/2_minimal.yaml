@@ -1,0 +1,50 @@
+# === signals：数据列映射与采样 ===
+signals:
+  flow: pleth_3              # 用哪一列当作“血流/脉搏波”主指标（映射到 ppg_pi 功能）
+  sto2: null                 # 将来有组织氧合列就填列名，暂时为 null
+  sample_rate_hz: 1.0        # 采样率（Hz）。若数据有 timestamp 且不均匀，这里仅作参考，z 计算会用时间切分
+
+# === control：控制器外壳（目前离线回放不改变数据，主要为将来闭环预留）===
+control:
+  duty: 0.50                 # 占空比占位参数（ESC(Extremum Seeking Control) 的内部调度用）
+  pmax: 0.80                 # 控制强度上限占位参数
+bounds:
+  freq: [0.10, 1.00]         # ESC 扫频范围占位参数（Hz）
+
+# === objective：目标函数与阈值/归一化设置 ===
+objective:
+  # 目标区（达标判定）：进入以下条件（并通过 safety）即认为“达标”
+  target_zone:
+    z_flow: 0.15             # z_flow 的达标阈值（建议 0.10–0.15 起步）
+    z_sto2: 0.50             # sto2 的达标阈值（有 sto2 时启用）
+    temp_max: 36.0           # 皮温上限（超过则不达标/触发安全）
+    motion_max: 0.60         # 运动强度上限（超过则不达标/触发安全）
+
+  # 归一化/分段：用于 z 分数计算
+  normalization:
+    baseline_sec: 30         # 基线区间长度，计算基线均值与标准差（40s 窗推荐 20–30）
+  steady_tail_sec: 10        # 尾段长度，计算尾段均值（与 baseline_sec 互补覆盖窗口）
+
+  # 目标函数 J 的线性权重（可扩展加惩罚项）
+  weights:
+    z_flow: 1.0              # z_flow 在 J 中的权重
+    z_sto2: 0.0              # 若 sto2 有效可设为 0.3–0.6
+    # 可扩展：temp_penalty、motion_penalty 等
+
+# === safety：硬约束（用于剔除异常窗口/标记不安全）===
+safety:
+  temp_max: 36.0             # 与 objective.target_zone.temp_max 保持一致，或更严格
+  motion_max: 0.60
+  thresholds:
+    temp_max: 36.0           # 显式阈值（冗余写法，便于统一修改）
+    motion_max: 0.60
+
+# === reporting/analysis：与分析脚本配套的参数（可选）===
+analysis:
+  round_duration: 40         # 每回合窗口秒数（与脚本 --round-duration 一致）
+  rounds: 30                 # 回合数（离线回放主要控制样本遍历）
+  moving_k: 5                # 滑动达标率窗口大小
+  sweep:
+    thr_start: 0.05          # 扫阈值起点（z_flow）
+    thr_stop: 0.60           # 扫阈值终点
+    thr_step: 0.05           # 扫阈值步长

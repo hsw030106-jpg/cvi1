@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvi-closedloop"
+version = "0.1.0"
+description = "Closed-loop CVI Day1 baseline"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24","pandas>=2.0","scipy>=1.10","pydantic>=2.6","pyarrow>=14.0"]
+[tool.setuptools.packages.find]
+where = ["src"]

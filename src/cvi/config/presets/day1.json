@@ -1,0 +1,42 @@
+{
+  "objective": {
+    "weights": {
+      "z_sto2": 0.6,
+      "z_flow": 0.4
+    },
+    "penalty": {
+      "temp_over": 2.0,
+      "motion": 3.0
+    },
+    "T_comfort": 34.5,
+    "steady_tail_sec": 10,
+    "target_zone": {
+      "z_sto2": 0.5,
+      "z_flow": 0.5,
+      "temp_max": 36.0,
+      "motion_max": 0.6
+    },
+    "normalization": {
+      "baseline_sec": 60
+    }
+  },
+  "safety": {
+    "temp_max": 36.0,
+    "motion_max": 0.8,
+    "contact_min": 0.6
+  },
+  "bounds": {
+    "freq": [
+      0.5,
+      2.0
+    ],
+    "duty": [
+      0.2,
+      0.8
+    ],
+    "pmax": [
+      0.2,
+      1.0
+    ]
+  }
+}

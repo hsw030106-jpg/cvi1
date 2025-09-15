@@ -1,0 +1,6 @@
+from typing import Protocol
+from cvi.data.types import Decision
+
+class IController(Protocol):
+    def suggest(self) -> Decision: ...
+    def observe(self, reward: float, safe: bool) -> None: ...

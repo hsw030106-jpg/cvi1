@@ -1,0 +1,21 @@
+=== Day 2 Readiness Report ===
+Input: data\interim\s10_run.parquet
+Rows: 486, Columns: 6
+
+Required columns: ['ppg_pi', 'skin_temp']
+Optional  columns: ['ipg', 'imu_motion', 'sto2']
+Present optional:  ['ipg', 'imu_motion', 'sto2']
+Missing optional:  []
+
+Missing ratios (see readiness_summary.csv for details):
+            missing_count  rows  missing_ratio
+ppg_pi                  0   486            0.0
+skin_temp               0   486            0.0
+ipg                   486   486            1.0
+imu_motion            486   486            1.0
+sto2                  486   486            1.0
+
+Timestamp sanity: OK
+  Note: OK
+
+STATUS: PASS

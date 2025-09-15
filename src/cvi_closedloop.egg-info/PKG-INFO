@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: cvi-closedloop
+Version: 0.1.0
+Summary: Closed-loop CVI Day1 baseline
+Requires-Python: >=3.9
+Requires-Dist: numpy>=1.24
+Requires-Dist: pandas>=2.0
+Requires-Dist: scipy>=1.10
+Requires-Dist: pydantic>=2.6
+Requires-Dist: pyarrow>=14.0
